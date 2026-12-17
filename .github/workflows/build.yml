@@ -1,21 +1,33 @@
 name: Compilar mod
-on: [push, workflow_dispatch]
+
+on:
+  push:
+  workflow_dispatch:
+
 jobs:
   build:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
+
       - uses: actions/setup-java@v4
         with:
           distribution: temurin
           java-version: 17
+
       - uses: gradle/actions/setup-gradle@v4
         with:
           gradle-version: '8.8'
-      - run: unzip -o mahoraga-v3.zip -d mod
-      - run: gradle build --stacktrace
+
+      - name: Descomprimir si hay zip
+        run: if [ -f mahoraga-v3.zip ]; then unzip -o mahoraga-v3.zip -d mod; fi
+
+      - name: Compilar
+        run: gradle build --stacktrace --no-daemon
         working-directory: mod
+
       - uses: actions/upload-artifact@v4
         with:
           name: mahoraga-v3-jar
           path: mod/build/libs/*.jar
+          if-no-files-found: error
