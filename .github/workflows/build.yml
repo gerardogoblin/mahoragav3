@@ -1,9 +1,5 @@
 name: Compilar mod
 
-on:
-  push:
-  workflow_dispatch:
-
 jobs:
   build:
     runs-on: ubuntu-latest
@@ -20,10 +16,7 @@ jobs:
           gradle-version: '8.8'
 
       - name: Descomprimir si hay zip
-        run: if [ -f mahoraga-v3.zip ]; then unzip -o mahoraga-v3.zip -d mod; fi
-
       - name: Compilar
-        run: gradle build --stacktrace --no-daemon
         working-directory: mod
 
       - uses: actions/upload-artifact@v4
