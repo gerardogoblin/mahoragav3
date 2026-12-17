@@ -21,10 +21,9 @@ jobs:
 
       - name: Compilar
         run: gradle build --stacktrace --no-daemon
-        working-directory: mod
 
       - uses: actions/upload-artifact@v4
         with:
-          name: mahoraga-v3-jar
-          path: mod/build/libs/*.jar
+          name: mahoragav3-jar
+          path: build/libs/*.jar
           if-no-files-found: error
